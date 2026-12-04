@@ -1,4 +1,4 @@
-let target_address = "https://intro-elm.funcional.cafe"
+let target_address = "https://intro-elm.funcional.club"
 
 let paths = [
   "/appendix/function_types.html"
@@ -58,6 +58,7 @@ let paths = [
 
 def write_page [path : string] : nothing -> nothing {
   let url = $"($target_address)($path)"
+    | str replace --regex '/index[.]html$' ''
 
   $"<!DOCTYPE html>
 <html>
@@ -75,3 +76,5 @@ def write_page [path : string] : nothing -> nothing {
 }
 
 $paths | each { write_page $in }
+
+print "✅ Done!"
