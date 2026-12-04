@@ -1,4 +1,6 @@
-node_modules
-.direnv
-.vscode
-.helix
+/output/
+
+node_modules/
+.direnv/
+.vscode/
+.helix/

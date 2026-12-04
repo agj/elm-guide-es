@@ -4,7 +4,7 @@
 
 # Genera páginas de redirección.
 build: install
-    # TODO
+    nu build.nu
 
 # Publica en Github Pages.
 deploy: build
