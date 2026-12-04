@@ -8,7 +8,7 @@ build: install
 
 # Publica en Github Pages.
 deploy: build
-    pnpm exec gh-pages --dist ./output
+    pnpm exec gh-pages --dist ./output --remote github
 
 [private]
 install:
