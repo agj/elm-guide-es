@@ -12,27 +12,12 @@
     flake-utils.lib.eachDefaultSystem (
       system: let
         pkgs = import nixpkgs {system = system;};
-        commonPackages = [
-          pkgs.alejandra
-          pkgs.elmPackages.elm
-          pkgs.just
-          pkgs.markdownlint-cli
-          pkgs.pnpm
-          pkgs.prettier
-          pkgs.uglify-js
-          pkgs.nodejs-slim_22
-        ];
       in {
-        devShells = {
-          default = pkgs.mkShell {
-            buildInputs =
-              commonPackages
-              ++ [
-                pkgs.act
-              ];
-          };
-
-          ci = pkgs.mkShell {buildInputs = commonPackages;};
+        devShell = pkgs.mkShell {
+          buildInputs = [
+            pkgs.just
+            pkgs.nushell
+          ];
         };
       }
     );
