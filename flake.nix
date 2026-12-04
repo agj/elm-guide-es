@@ -16,7 +16,9 @@
         devShell = pkgs.mkShell {
           buildInputs = [
             pkgs.just
+            pkgs.nodejs-slim_26
             pkgs.nushell
+            pkgs.pnpm
           ];
         };
       }
